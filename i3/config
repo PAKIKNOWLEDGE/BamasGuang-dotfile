@@ -181,12 +181,13 @@ client.background        $base
 
 ### 状态栏
 bar {
-    # 默认使用 i3status（轻量稳定）
-    # 双电池加 last_full_capacity = true，参考 i3status/config
-    # status_command i3status
-   # status_command i3status-rs /home/an1mesuck/.config/i3status-rust/config.toml
-   # this is not working at debian+nix pkg
-   status_command /home/an1mesuck/.nix-profile/bin/i3status-rs /home/an1mesuck/.config/i3status-rust/config.toml
+    # 使用 Debian 自带 i3status（C 实现，非 Rust）
+    # 配置文件：~/.config/i3status/config
+    # 单/双电池方案切换：见该文件顶部“电池方案切换”注释
+    status_command i3status
+    # 旧 i3status-rs（已弃用，留作备用）
+    # status_command i3status-rs /home/an1mesuck/.config/i3status-rust/config.toml
+    # status_command /home/an1mesuck/.nix-profile/bin/i3status-rs /home/an1mesuck/.config/i3status-rust/config.toml
     position top
     font pango:JetBrainsMono Nerd Font, Sarasa UI SC 12
     separator_symbol " │ "

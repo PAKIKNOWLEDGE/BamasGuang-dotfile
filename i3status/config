@@ -1,0 +1,112 @@
+# i3status 配置（Debian 自带 /usr/bin/i3status，非 Rust）
+#
+# ═══════════════════════════════════════════════════════════════
+#  电池方案切换（只需改这一处）
+#  ─ 单电池（默认）：保持下面 [双电池] 标记的两处内容被注释
+#  ─ 双电池：把下面 [双电池] 标记的 order 行和 battery 1 区块
+#            行首的 "# " 去掉（两处要同时启用）
+#  ─ 原理：i3status 的 "battery 0"/"battery 1" 中数字会替换
+#          path 里的 %d，即分别读取 BAT0 / BAT1。
+#  ─ 补充：也可用 "battery all" 自动聚合所有 BAT%d，单/双电池
+#          通用，但只显示一个合并后的百分比。
+# ═══════════════════════════════════════════════════════════════
+
+general {
+    colors = true
+    interval = 5
+    output_format = "i3bar"
+    markup = "pango"
+
+    # Catppuccin Mocha
+    color_good     = "#a6e3a1"
+    color_degraded = "#f9e2af"
+    color_bad      = "#f38ba8"
+}
+
+order += "wireless _first_"
+order += "ethernet _first_"
+order += "volume master"
+order += "cpu_usage"
+order += "memory"
+order += "cpu_temperature 0"
+order += "battery 0"
+# [双电池] 取消下一行注释启用 BAT1：
+# order += "battery 1"
+order += "time"
+
+wireless _first_ {
+    format_up     = "󰤨 %quality"
+    format_down   = "󰤯 down"
+    format_quality = "%d%s"
+    color_bad     = "#6c7086"
+}
+
+ethernet _first_ {
+    format_up   = "󰈀 %ip"
+    format_down = "󰈀 down"
+    color_bad   = "#6c7086"
+}
+
+volume master {
+    format       = "󰕾 %volume"
+    format_muted = "󰝟 muted"
+    device       = "pulse"
+}
+
+cpu_usage {
+    format = "󰾅 %usage"
+    max_threshold = 90
+    degraded_threshold = 75
+    format_above_threshold = "󰾅 %usage !"
+    format_above_degraded_threshold = "󰾅 %usage"
+}
+
+memory {
+    format = "󰍛 %used/%total"
+    threshold_degraded = 10%
+    threshold_critical = 5%
+    format_degraded = "󰍛 %used/%total !"
+}
+
+cpu_temperature 0 {
+    format = "󰔏 %degrees°C"
+    path = "/sys/class/thermal/thermal_zone0/temp"
+    max_threshold = 80
+}
+
+# ─── 电池：BAT0（单/双电池方案共用）────────────────────────────
+battery 0 {
+    format = "%status B0:%percentage"
+    format_down = "no battery"
+    format_percentage = "%.0f%%"
+    status_chr  = "󰂄"
+    status_bat  = "󰁹"
+    status_unk  = "󰂑"
+    status_full = "󰁹"
+    status_idle = "󰁹"
+    path = "/sys/class/power_supply/BAT%d/uevent"
+    last_full_capacity = true
+    low_threshold = 15
+    threshold_type = percentage
+}
+
+# ─── 电池：BAT1（仅双电池方案）────────────────────────────────
+# [双电池] 取消下面整个区块的注释即启用 BAT1：
+# battery 1 {
+#     format = "%status B1:%percentage"
+#     format_down = "no battery"
+#     format_percentage = "%.0f%%"
+#     status_chr  = "󰂄"
+#     status_bat  = "󰁹"
+#     status_unk  = "󰂑"
+#     status_full = "󰁹"
+#     status_idle = "󰁹"
+#     path = "/sys/class/power_supply/BAT%d/uevent"
+#     last_full_capacity = true
+#     low_threshold = 15
+#     threshold_type = percentage
+# }
+
+time {
+    format = "󰅐 %m-%d %H:%M"
+}
