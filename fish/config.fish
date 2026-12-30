@@ -1,5 +1,6 @@
 #环境变量/nix
 set -gx PATH "$HOME/.nix-profile/bin" $PATH
+set -x FNM_NODE_DIST_MIRROR "https://npmmirror.com/mirrors/node"
 # ===== Bun 全局包目录 =====
 fish_add_path "$HOME/.bun/bin" # 这是官方bun的目录
 fish_add_path "$HOME/.npm-global/bin" # 这是npm装的bun
@@ -88,15 +89,11 @@ abbr rebuild 'sudo nixos-rebuild switch --flake .#'
 # 在debian下 则去掉点号. 
 set -l ppid (ps -p $fish_pid -o ppid= 2>/dev/null | string trim)
 set -l pname (ps -p $ppid -o comm= 2>/dev/null | string trim)
-if test "$pname" = xfce4-terminal; or test "$pname" = alacritty
+if test "$pname" = xfce4-terminal; or test "$pname" = alacritty; or test "$pname" = kgx
     hyfetch 2>/dev/null
 else
     fastfetch
 end
-
-# >>> grok installer >>>
-fish_add_path $HOME/.grok/bin
-# <<< grok installer <<<
 
 # opencode
 fish_add_path $HOME/.opencode/bin
