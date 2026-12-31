@@ -5,7 +5,7 @@ y = 2
 x = 2
 
 [font]
-normal = { family = "JetBrainsMono Nerd Font Propo", style = "Regular" }
+normal = { family = "IoskeleyMonoTerm Nerd Font", style = "Regular" }
 # size = 20
 size = 13
 
